@@ -59,6 +59,34 @@ Allocated largest-to-smallest (standard VLSM rule) to avoid fragmenting the addr
 - Kali VM added as a monitored device via SNMPv2c
 - Live dashboard confirms: uptime, CPU (AMD Ryzen 5 5600H, live %), memory, and historical usage graphs
 
+# Screenshot Index
+
+## Phase 1 — VLSM Plan
+- [/screenshots/phase1-vlsm-table/01_vlsn_subnetting_plan.md](/screenshots/phase1-vlsm-table/01_vlsn_subnetting_plan.md) : VLSM table: 4 subnets carved from 192.168.100.0/24, sized largest-to-smallest |
+
+## Phase 2 — Packet Tracer (VLANs, Routing, DHCP, DNS)
+- [/screenshots/phase2-vlan-trunk-router/02_topology_overview.png](/screenshots/phase2-vlan-trunk-router/02_topology_overview.png) : Full topology: Router0, Switch0, Server0, 3 PCs |
+- [/screenshots/phase2-vlan-trunk-router/03_creating_vlan_on_switch.png](/screenshots/phase2-vlan-trunk-router/03_creating_vlan_on_switch.png) : VLAN 10/20/30 created on Switch0 via CLI |
+- [/screenshots/phase2-vlan-trunk-router/04_show_vlan_brief.png](/screenshots/phase2-vlan-trunk-router/04_show_vlan_brief.png) : `show vlan brief` confirming VLANs active with correct ports |
+- [/screenshots/phase2-vlan-trunk-router/05_created_router_link_trunk.png](/screenshots/phase2-vlan-trunk-router/05_created_router_link_trunk.png) : Fa0/1 configured as trunk; `show interfaces trunk` output |
+- [/screenshots/phase2-vlan-trunk-router/06_router_sub_interface_created.png](/screenshots/phase2-vlan-trunk-router/06_router_sub_interface_created.png) : `show ip interface brief` — all 3 sub-interfaces up/up with correct IPs |
+- [/screenshots/phase2-vlan-trunk-router/07_server_static_ip_conf.png](/screenshots/phase2-vlan-trunk-router/07_server_static_ip_conf.png) : Server0 static IP config (192.168.100.98) |
+- [/screenshots/phase2-vlan-trunk-router/08_staff_pool_dhcp_config.png](/screenshots/phase2-vlan-trunk-router/08_staff_pool_dhcp_config.png) : STAFF_POOL configuration on Server0 |
+- [/screenshots/phase2-vlan-trunk-router/09_guest_pool_dhcp_config.png](/screenshots/phase2-vlan-trunk-router/09_guest_pool_dhcp_config.png) : GUEST_POOL configuration on Server0 |
+- [/screenshots/phase2-vlan-trunk-router/10_dns_config.png](/screenshots/phase2-vlan-trunk-router/10_dns_config.png) : DNS A record: staff.lab.local → 192.168.100.98 |
+- [/screenshots/phase2-vlan-trunk-router/11_ip_helper_config.png](/screenshots/phase2-vlan-trunk-router/11_ip_helper_config.png) : `ip helper-address` commands applied (troubleshooting fix) |
+- [/screenshots/phase2-vlan-trunk-router/12_dhcp_ip_connected_in_staff_pc.png](/screenshots/phase2-vlan-trunk-router/12_dhcp_ip_connected_in_staff_pc.png) : PC0 (Staff) successful DHCP lease after the fix |
+- [/screenshots/phase2-vlan-trunk-router/13_dhcp_ip_connected_guest_pc.png](/screenshots/phase2-vlan-trunk-router/13_dhcp_ip_connected_guest_pc.png) : PC1 (Guest) successful DHCP lease |
+- [/screenshots/phase2-vlan-trunk-router/14_dns_ping_test.png](/screenshots/phase2-vlan-trunk-router/14_dns_ping_test.png) : `ping staff.lab.local` resolving and replying successfully |
+
+## Phase 3 — SNMP Monitoring (Real Lab)
+- [/screenshots/phase3-snmp-monitoring/15_snmp_agent_verified.png](/screenshots/phase3-snmp-monitoring/15_snmp_agent_verified.png) : `snmpwalk -v2c -c public localhost sysDescr.0` returning real system info |
+- [/screenshots/phase3-snmp-monitoring/16_docker_containers_up.png](/screenshots/phase3-snmp-monitoring/16_docker_containers_up.png) : `docker compose ps` — all 7 LibreNMS containers Up/healthy |
+- [/screenshots/phase3-snmp-monitoring/17_librenms_login_page.png](/screenshots/phase3-snmp-monitoring/17_librenms_login_page.png) : LibreNMS web install/login page reachable at localhost:8000 |
+- [/screenshots/phase3-snmp-monitoring/18_device_added_wrong_ip.png](/screenshots/phase3-snmp-monitoring/18_device_added_wrong_ip.png) : First device-add attempt showing the `::1` / localhost issue |
+- [/screenshots/phase3-snmp-monitoring/19_device_added_correct_ip.png](/screenshots/phase3-snmp-monitoring/19_device_added_correct_ip.png) : Device re-added with 192.168.31.187, showing green/up status |
+- [/screenshots/phase3-snmp-monitoring/20_device_dashboard_and_cpu_graph.png](/screenshots/phase3-snmp-monitoring/20_device_dashboard_and_cpu_graph.png) : Final device Overview: real Uptime, CPU %, memory, hardware info |
+
 ## Troubleshooting Log
 
 **1. DHCP requests failing across VLANs**
