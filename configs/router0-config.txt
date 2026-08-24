@@ -1,0 +1,34 @@
+! Router0 (ISR4321) Configuration
+! Network Services + SNMP Monitoring Project
+
+enable
+configure terminal
+
+interface gigabitEthernet0/0/0
+ no shutdown
+exit
+
+! --- Sub-interfaces (Router-on-a-Stick) ---
+interface gigabitEthernet0/0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.100.1 255.255.255.192
+ ip helper-address 192.168.100.98
+exit
+
+interface gigabitEthernet0/0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.100.65 255.255.255.224
+ ip helper-address 192.168.100.98
+exit
+
+interface gigabitEthernet0/0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.100.97 255.255.255.240
+exit
+
+end
+write memory
+
+! Note: ip helper-address relays DHCP broadcasts from the Staff/Guest VLANs
+! to the DHCP server (192.168.100.98), which sits in a different VLAN/broadcast
+! domain (Servers, VLAN 30). Without this, DHCP requests time out silently.

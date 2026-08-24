@@ -1,0 +1,45 @@
+! Switch0 (2960-24TT) Configuration
+! Network Services + SNMP Monitoring Project
+
+enable
+configure terminal
+
+! --- VLAN Creation ---
+vlan 10
+ name STAFF
+exit
+vlan 20
+ name GUEST
+exit
+vlan 30
+ name SERVERS
+exit
+
+! --- Access Port Assignments ---
+interface fa0/2
+ switchport mode access
+ switchport access vlan 10
+exit
+
+interface fa0/3
+ switchport mode access
+ switchport access vlan 20
+exit
+
+interface fa0/4
+ switchport mode access
+ switchport access vlan 20
+exit
+
+interface fa0/5
+ switchport mode access
+ switchport access vlan 30
+exit
+
+! --- Trunk to Router ---
+interface fa0/1
+ switchport mode trunk
+exit
+
+end
+write memory
